@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts B1 Study Scroll: Understanding Aggression</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Lora -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #0b0c15;
+            --bg-bottom: #1a1025;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --crimson: #740001;
+            --emerald: #1a472a;
+            --parchment: #f4ebd0;
+            --ink: #2b1d12;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(160deg, var(--bg-top) 0%, #120d1d 50%, var(--bg-bottom) 100%);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-magic {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Floating Golden Sparkles */
+        .magic-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, #fff8d6 0%, #d4af37 50%, transparent 75%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatSparkle linear infinite;
+        }
+
+        @keyframes floatSparkle {
+            0% { transform: translateY(105vh) scale(0.3); opacity: 0; }
+            20% { opacity: 0.75; }
+            80% { opacity: 0.55; }
+            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+        }
+
+        /* Parchment Card */
+        .parchment-card {
+            background: linear-gradient(145deg, #f8f1dc 0%, var(--parchment) 55%, #eadbb2 100%);
+            border: 2px solid var(--gold);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(212, 175, 55, 0.14);
+        }
+
+        /* Buttons */
+        .crimson-btn {
+            background: linear-gradient(135deg, #8b0001 0%, var(--crimson) 100%);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            transition: all 0.2s ease;
+        }
+        .crimson-btn:hover {
+            background: linear-gradient(135deg, #a30002 0%, #740001 100%);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #e0bd4c 0%, #b58d1f 100%);
+            border: 1px solid #f7ecc2;
+            color: #1f1407;
+            transition: all 0.2s ease;
+        }
+        .gold-btn:hover {
+            box-shadow: 0 0 16px rgba(243, 229, 171, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .ink-input {
+            background: rgba(255, 252, 244, 0.92);
+            border: 1px solid #b59449;
+            color: var(--ink);
+        }
+        .ink-input:focus {
+            outline: none;
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 3D Flip Flashcards */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flipped .card-inner { transform: rotateY(180deg); }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animations */
+        .round-section { animation: fadeInRound 0.35s ease-out; }
+        @keyframes fadeInRound {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px) rotate(-10deg); }
+            40% { transform: translateX(6px) rotate(10deg); }
+            60% { transform: translateX(-4px) rotate(-5deg); }
+            80% { transform: translateX(4px) rotate(5deg); }
+        }
+        .heart-shake { animation: heartShake 0.45s ease-in-out; }
+        .heart-lost {
+            filter: grayscale(1) opacity(0.3);
+            transform: scale(0.82);
+        }
+
+        .tab-locked {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        /* Mascot Idle Animations */
+        @keyframes mascotBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes wandWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-16deg); }
+        }
+        @keyframes catTail {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(18deg); }
+        }
+        @keyframes eyeBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+        .mascot-float { animation: mascotBob 3.2s ease-in-out infinite; }
+        .wand-arm { transform-origin: 54px 56px; animation: wandWave 2.4s ease-in-out infinite; }
+        .cat-tail { transform-origin: 96px 76px; animation: catTail 2s ease-in-out infinite; }
+        .blink-eye { transform-origin: center; transform-box: fill-box; animation: eyeBlink 4.5s infinite; }
+
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .bubble-active { animation: bubblePop 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="flex flex-col relative">
+
+    <!-- Floating Golden Sparks -->
+    <div id="magic-bg" class="magic-bg"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Fixed Top Header -->
+    <header class="bg-[#0b0c15]/95 backdrop-blur-md border-b border-[#d4af37]/40 sticky top-0 z-30 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                <!-- Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#740001] to-[#3a0001] border-2 border-[#d4af37] text-[#f3e5ab] flex items-center justify-center text-lg shadow-md">
+                        ⚡
+                    </div>
+                    <div>
+                        <h1 class="font-magic font-bold text-[#f3e5ab] text-sm sm:text-xl tracking-wide leading-tight">
+                            Hogwarts B1 Study Scroll
+                        </h1>
+                        <p class="text-[11px] text-[#d4af37] italic">Aggression & Dealing with Stress</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openScrollModal()" class="gold-btn px-3 py-1.5 rounded-xl text-xs font-magic font-bold flex items-center gap-1.5 shadow-sm">
+                        <span>📜</span>
+                        <span class="hidden sm:inline">Open Ancient Scroll (Full Text)</span>
+                        <span class="sm:hidden">Scroll</span>
+                    </button>
+
+                    <!-- House Points -->
+                    <div class="bg-[#161224] border border-[#d4af37]/60 text-[#f3e5ab] px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                        <span>🏆</span>
+                        <span class="font-magic hidden sm:inline">Points:</span>
+                        <span id="total-score" class="text-[#d4af37] font-bold text-sm">0</span>
+                    </div>
+
+                    <!-- 3 Lives -->
+                    <div id="lives-container" class="bg-[#161224] border border-[#740001] px-2.5 py-1.5 rounded-xl flex items-center gap-1" title="Lives remaining">
+                        <span class="life-heart text-sm sm:text-base transition-all duration-300" style="text-shadow: 0 0 8px rgba(239,68,68,0.85);">❤️</span>
+                        <span class="life-heart text-sm sm:text-base transition-all duration-300" style="text-shadow: 0 0 8px rgba(239,68,68,0.85);">❤️</span>
+                        <span class="life-heart text-sm sm:text-base transition-all duration-300" style="text-shadow: 0 0 8px rgba(239,68,68,0.85);">❤️</span>
+                    </div>
+
+                    <button onclick="showResetModal()" class="bg-[#161224] hover:bg-[#740001] border border-[#d4af37]/40 text-[#f3e5ab] px-2.5 py-1.5 rounded-xl text-xs font-magic transition" title="Reset Progress">
+                        ↺ Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="flex items-center gap-3 mb-2">
+                <span id="progress-label" class="text-[11px] font-magic text-[#d4af37] whitespace-nowrap">Round 0 of 7</span>
+                <div class="w-full bg-[#161224] rounded-full h-2 overflow-hidden border border-[#d4af37]/30">
+                    <div id="overall-progress-bar" class="bg-gradient-to-r from-[#740001] via-[#d4af37] to-[#1a472a] h-full rounded-full transition-all duration-500" style="width: 12%"></div>
+                </div>
+            </div>
+
+            <!-- Sequential Round Tabs -->
+            <nav id="round-tabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></nav>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-24 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#161224] border-2 border-[#d4af37] text-[#f3e5ab] px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+            <span id="toast-icon" class="text-base">✨</span>
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <!-- Reset Modal -->
+    <div id="reset-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="parchment-card rounded-2xl max-w-sm w-full p-6 text-center">
+            <div class="text-3xl mb-2">🧹</div>
+            <h3 class="font-magic text-lg font-bold text-[#740001] mb-2">Reset Progress?</h3>
+            <p class="text-sm text-[#2b1d12] mb-5">This will erase all your answers, notes, unlocked rounds, lives, and House Points from this browser.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="hideResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-[#b59449] text-[#2b1d12] hover:bg-[#e5d5ad] transition">Cancel</button>
+                <button onclick="resetAllProgress()" class="crimson-btn px-4 py-2 rounded-xl text-sm font-magic font-bold">Yes, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Out of Lives Modal -->
+    <div id="out-of-lives-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="parchment-card rounded-2xl max-w-sm w-full p-6 text-center border-2 border-[#740001]">
+            <div class="text-4xl mb-2">💔🪄</div>
+            <h3 class="font-magic text-xl font-bold text-[#740001] mb-2">Out of Lives — Try Again!</h3>
+            <p class="text-sm text-[#2b1d12] mb-5">
+                Even the greatest witches and wizards miss a spell sometimes! Your earlier unlocked rounds are completely safe. Let's refill all 3 hearts and retry this round.
+            </p>
+            <button onclick="refillLivesAndRetry()" class="gold-btn px-6 py-2.5 rounded-xl text-sm font-magic font-bold shadow-lg w-full">
+                Restore 3 Lives & Retry Round
+            </button>
+        </div>
+    </div>
+
+    <!-- Ancient Scroll Modal (Full 5-Paragraph B1 Text) -->
+    <div id="scroll-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="parchment-card rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-[#740001] border-b-2 border-[#d4af37] px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">📜</span>
+                    <h3 class="font-magic text-[#f3e5ab] font-bold text-base sm:text-lg">The Ancient Scroll: Understanding Aggression</h3>
+                </div>
+                <button onclick="closeScrollModal()" class="text-[#d4af37] hover:text-white text-2xl leading-none font-bold px-2" aria-label="Close">&times;</button>
+            </div>
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-4 text-[#2b1d12] text-sm sm:text-base leading-relaxed">
+                <p>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] font-magic text-xs font-bold mr-2">1</span>
+                    Aggressive behavior is any action meant to hurt someone, cause pain, or damage things. People often think aggression is only physical, like hitting. However, verbal attacks—such as shouting, screaming, or saying mean things to make someone feel bad—are also types of aggression. The most important part of aggression is that the <strong class="text-[#740001]">harm</strong>, whether physical or verbal, is done <strong class="text-[#740001]">on purpose</strong>.
+                </p>
+                <p>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] font-magic text-xs font-bold mr-2">2</span>
+                    Scientists have tried to understand what causes aggression for a long time. There are many different ideas about this. Some theories say aggression is a natural <strong class="text-[#740001]">instinct</strong> we are born with, while others say it is a behavior we learn as we grow up.
+                </p>
+                <p>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] font-magic text-xs font-bold mr-2">3</span>
+                    Many theories say that aggression is a natural human instinct. Sometimes, people direct this instinct outward at others, which is called <strong class="text-[#740001]">displacement</strong>. Other times, if people don't direct it at a specific person, they might let it out in acceptable ways, like playing sports or competing. This is called <strong class="text-[#740001]">catharsis</strong>. Scientists who study animals in nature (called ethologists) also support this idea. After watching animals, many of them believe that aggression is an instinct that humans share.
+                </p>
+                <p>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] font-magic text-xs font-bold mr-2">4</span>
+                    Among scientists who believe aggression is an instinct, there are two main views. The first group thinks that aggression can <strong class="text-[#740001]">build up</strong> inside a person on its own, leading to violence even with little or no reason. The second group agrees that it is an instinct, but they believe it only happens as a direct reaction to something from the outside, like being <strong class="text-[#740001]">provoked</strong> or annoyed.
+                </p>
+                <p>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] font-magic text-xs font-bold mr-2">5</span>
+                    On the other hand, social learning theories say that aggression is learned, not an instinct. This idea focuses on how <strong class="text-[#740001]">role models</strong> and <strong class="text-[#740001]">rewards</strong> affect behavior. Studies show that children can learn to be aggressive by watching parents, friends, or characters in movies. They learn this especially well if they see the aggressive behavior being rewarded—or at least not <strong class="text-[#740001]">punished</strong>. Real-life people have a stronger effect on children than <strong class="text-[#740001]">fictional</strong> characters, but movies and TV shows still matter. Some TV shows and movies show hundreds of violent acts. While some people think watching this violence does not cause real violence (and might even help people feel calmer), research shows a <strong class="text-[#740001]">link</strong> between watching violence and acting aggressively as a child or teenager. Finally, the most important factor is what happens after the aggressive act. If a role model is rewarded instead of punished for being violent, young people are more likely to think that behavior is good and copy it.
+                </p>
+            </div>
+            <div class="bg-[#eadbb2] border-t border-[#d4af37] px-5 py-3 flex justify-end">
+                <button onclick="closeScrollModal()" class="crimson-btn px-5 py-2 rounded-xl text-sm font-magic font-bold">Close Scroll</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 relative z-10 pb-28">
+
+        <!-- ROUND 0: Welcome to the School of Magic -->
+        <section id="round-0" class="round-section">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider mb-3">Round 0 • Lesson Opener</span>
+                <h2 class="font-magic text-2xl sm:text-4xl font-bold text-[#740001] mb-5">Welcome to the School of Magic</h2>
+
+                <!-- Golden Framed Image with Clean Fallback -->
+                <div class="max-w-3xl mx-auto mb-6 p-2 sm:p-2.5 rounded-2xl bg-gradient-to-br from-[#d4af37] via-[#aa7c11] to-[#f3e5ab] shadow-2xl">
+                    <div class="bg-[#120d1d] rounded-xl overflow-hidden relative min-h-[210px] flex items-center justify-center">
+                        <img src="Три сцены в волшебной школе.png" alt="Three scenes at a magic school"
+                             class="w-full h-auto rounded-xl block"
+                             onerror="this.style.display='none'; document.getElementById('img-fallback').classList.remove('hidden');">
+                        <div id="img-fallback" class="hidden p-8 text-center text-[#f3e5ab]">
+                            <div class="text-4xl mb-2">🏰✨</div>
+                            <p class="font-magic text-base font-bold text-[#d4af37] mb-1">Illustration Not Found</p>
+                            <p class="text-xs sm:text-sm text-[#eadbb2] max-w-md mx-auto">
+                                To view the illustration here, place <strong>Три сцены в волшебной школе.png</strong> in the same folder as this HTML file.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-[#2b1d12] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-7">
+                    Hello and welcome! Today, we step into a magical world where students have to <strong class="text-[#740001]">deal with stress, conflict, and strong emotions</strong>.
+                </p>
+
+                <!-- 3 Discussion Prompt Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left mb-8">
+                    <div class="bg-[#efe4c4] border-2 border-[#c9a959] rounded-xl p-4 shadow-sm hover:border-[#740001] transition">
+                        <div class="font-magic font-bold text-[#740001] text-sm mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] flex items-center justify-center text-xs">1</span>
+                            <span>Scene 1</span>
+                        </div>
+                        <p class="text-sm leading-relaxed">How is the boy on the left acting? How do you think the boy holding the book feels?</p>
+                    </div>
+                    <div class="bg-[#efe4c4] border-2 border-[#c9a959] rounded-xl p-4 shadow-sm hover:border-[#740001] transition">
+                        <div class="font-magic font-bold text-[#740001] text-sm mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] flex items-center justify-center text-xs">2</span>
+                            <span>Scene 2</span>
+                        </div>
+                        <p class="text-sm leading-relaxed">Look at the students arguing angrily. What kinds of emotions do you see in their faces and posture?</p>
+                    </div>
+                    <div class="bg-[#efe4c4] border-2 border-[#c9a959] rounded-xl p-4 shadow-sm hover:border-[#740001] transition">
+                        <div class="font-magic font-bold text-[#740001] text-sm mb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-[#740001] text-[#f3e5ab] flex items-center justify-center text-xs">3</span>
+                            <span>Scene 3</span>
+                        </div>
+                        <p class="text-sm leading-relaxed">Why is the boy watching a memory in a crystal ball while others laugh? How do people react to conflict?</p>
+                    </div>
+                </div>
+
+                <button onclick="completeRound(0, 10)" class="gold-btn px-8 py-3.5 rounded-xl font-magic font-bold text-base shadow-lg">
+                    Begin Round 1 →
+                </button>
+            </div>
+        </section>
+
+        <!-- ROUND 1: Scroll of Vocabulary -->
+        <section id="round-1" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider">Round 1 • Pre-reading</span>
+                    <span class="text-xs font-bold text-[#1a472a]">Click cards to flip!</span>
+                </div>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Scroll of Vocabulary</h2>
+                <p class="text-sm text-[#4a3525] mb-6">Click any flashcard to flip between the term & part of speech and its B1 definition & example sentence.</p>
+
+                <!-- 12 Flip Flashcards -->
+                <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+                <!-- Collocations Grid -->
+                <h3 class="font-magic text-lg font-bold text-[#1a472a] mb-3 flex items-center gap-2">
+                    <span>🌿</span> Key Collocations
+                </h3>
+                <div id="collocations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(0)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="completeRound(1, 20)" class="crimson-btn px-6 py-3 rounded-xl font-magic font-bold text-sm shadow-lg">Mark Complete & Unlock Round 2 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 2: Mirror of Erised (Prediction) -->
+        <section id="round-2" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <span class="inline-block px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider mb-3">Round 2 • Prediction</span>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Mirror of Erised</h2>
+                <p class="text-sm text-[#4a3525] mb-6">Before reading the Ancient Scroll, predict how each of these five words connects to the topic of aggression:</p>
+
+                <div class="space-y-3 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#efe4c4] p-3 rounded-xl border border-[#c9a959]">
+                        <span class="font-magic font-bold text-[#740001] sm:w-32 shrink-0">sports</span>
+                        <input type="text" id="pred-0" oninput="saveInputState()" placeholder="How might sports connect to aggression?" class="ink-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#efe4c4] p-3 rounded-xl border border-[#c9a959]">
+                        <span class="font-magic font-bold text-[#740001] sm:w-32 shrink-0">animals</span>
+                        <input type="text" id="pred-1" oninput="saveInputState()" placeholder="How might animals connect to aggression?" class="ink-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#efe4c4] p-3 rounded-xl border border-[#c9a959]">
+                        <span class="font-magic font-bold text-[#740001] sm:w-32 shrink-0">role models</span>
+                        <input type="text" id="pred-2" oninput="saveInputState()" placeholder="How might role models connect to aggression?" class="ink-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#efe4c4] p-3 rounded-xl border border-[#c9a959]">
+                        <span class="font-magic font-bold text-[#740001] sm:w-32 shrink-0">movies</span>
+                        <input type="text" id="pred-3" oninput="saveInputState()" placeholder="How might movies connect to aggression?" class="ink-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#efe4c4] p-3 rounded-xl border border-[#c9a959]">
+                        <span class="font-magic font-bold text-[#740001] sm:w-32 shrink-0">rewards</span>
+                        <input type="text" id="pred-4" oninput="saveInputState()" placeholder="How might rewards connect to aggression?" class="ink-input w-full px-3 py-2 rounded-lg text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(1)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="completeRound(2, 20)" class="gold-btn px-6 py-3 rounded-xl font-magic font-bold text-sm shadow-lg">Save Predictions & Unlock Round 3 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 3: The Sorting Hat (Matching Headings) -->
+        <section id="round-3" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider">Round 3 • Graded Quiz</span>
+                    <span class="text-xs font-bold text-[#1a472a]">Reward: +50 House Points</span>
+                </div>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">The Sorting Hat</h2>
+                <p class="text-sm text-[#4a3525] mb-4">Match Paragraphs 1–5 with the best heading (A–E). Need to re-read? Click <strong>Open Ancient Scroll</strong> in the header!</p>
+
+                <div class="bg-[#161224] border border-[#d4af37] rounded-xl p-4 mb-5 grid sm:grid-cols-2 gap-2 text-sm text-[#f3e5ab]">
+                    <div><strong class="text-[#d4af37]">A.</strong> Learning from others and media</div>
+                    <div><strong class="text-[#d4af37]">B.</strong> Two views on instinct</div>
+                    <div><strong class="text-[#d4af37]">C.</strong> What is aggression?</div>
+                    <div><strong class="text-[#d4af37]">D.</strong> Scientists' main question</div>
+                    <div><strong class="text-[#d4af37]">E.</strong> Natural instincts and animals</div>
+                </div>
+
+                <div id="matching-container" class="space-y-3 mb-6"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="checkMatching()" class="gold-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm shadow">Check Answers</button>
+                    <span id="matching-feedback" class="text-sm font-bold"></span>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(2)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="attemptGoToRound(4)" class="crimson-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm">Next: Round 4 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 4: Defense Against the Dark Arts (True or False) -->
+        <section id="round-4" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider">Round 4 • Graded Quiz</span>
+                    <span class="text-xs font-bold text-[#1a472a]">Reward: +60 House Points</span>
+                </div>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Defense Against the Dark Arts</h2>
+                <p class="text-sm text-[#4a3525] mb-6">Decide whether each statement is <strong>True</strong> or <strong>False</strong> according to the Ancient Scroll.</p>
+
+                <div id="tf-container" class="space-y-4 mb-6"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="checkTF()" class="gold-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm shadow">Check Answers</button>
+                    <span id="tf-feedback" class="text-sm font-bold"></span>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(3)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="attemptGoToRound(5)" class="crimson-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm">Next: Round 5 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 5: Enchanted Word Hunt (Vocabulary in Context) -->
+        <section id="round-5" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider">Round 5 • Graded Quiz</span>
+                    <span class="text-xs font-bold text-[#1a472a]">Reward: +50 House Points</span>
+                </div>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Enchanted Word Hunt</h2>
+                <p class="text-sm text-[#4a3525] mb-6">Find words or phrases in the Ancient Scroll matching each definition below (case-insensitive).</p>
+
+                <div id="vic-container" class="space-y-3 mb-6"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="checkVIC()" class="gold-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm shadow">Check Answers</button>
+                    <span id="vic-feedback" class="text-sm font-bold"></span>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(4)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="attemptGoToRound(6)" class="crimson-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm">Next: Round 6 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 6: Howler & Reflection (Post-reading) -->
+        <section id="round-6" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <span class="inline-block px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider mb-3">Round 6 • Post-reading</span>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Howler & Reflection</h2>
+
+                <!-- Part 1 -->
+                <div class="bg-[#efe4c4] border border-[#c9a959] rounded-xl p-5 mb-6">
+                    <h3 class="font-magic font-bold text-[#740001] mb-1">Part 1: Both Sides of the Argument</h3>
+                    <p class="text-sm italic font-semibold mb-4 text-[#2b1d12]">"Watching violence in movies and video games causes real-life aggression in teenagers."</p>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-magic font-bold text-[#1a472a] uppercase mb-1">Argument FOR</label>
+                            <textarea id="ct-for" rows="3" oninput="saveInputState()" placeholder="Write your argument agreeing with the statement..." class="ink-input w-full p-2.5 rounded-lg text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-magic font-bold text-[#740001] uppercase mb-1">Argument AGAINST</label>
+                            <textarea id="ct-against" rows="3" oninput="saveInputState()" placeholder="Write your argument disagreeing with the statement..." class="ink-input w-full p-2.5 rounded-lg text-sm"></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-magic font-bold text-[#2b1d12] uppercase mb-1">Your Conclusion</label>
+                        <textarea id="ct-conclusion" rows="2" oninput="saveInputState()" placeholder="Which side do you agree with more, and why?" class="ink-input w-full p-2.5 rounded-lg text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="bg-[#efe4c4] border border-[#c9a959] rounded-xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-magic font-bold text-[#740001]">Part 2: Personal Reflection (60–80 words)</h3>
+                        <span id="word-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#d9c7a3] text-[#2b1d12] border border-[#b59449]">
+                            Words: <span id="essay-word-count">0</span> / 60–80
+                        </span>
+                    </div>
+                    <p class="text-sm text-[#4a3525] mb-3">Answer how you let anger out healthily (<em>catharsis</em>) and who was a positive <em>role model</em> in your life.</p>
+                    <textarea id="essay-input" rows="5" oninput="updateWordCount(); saveInputState();" placeholder="Write your personal reflection here..." class="ink-input w-full p-3 rounded-lg text-sm leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToRound(5)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+                <button onclick="completeRound(6, 20)" class="gold-btn px-6 py-3 rounded-xl font-magic font-bold text-sm shadow-lg">Save Reflection & Unlock Round 7 →</button>
+            </div>
+        </section>
+
+        <!-- ROUND 7: Potions Master's Final Test -->
+        <section id="round-7" class="round-section hidden">
+            <div class="parchment-card rounded-2xl p-5 sm:p-8 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-3 py-1 bg-[#740001] text-[#f3e5ab] border border-[#d4af37] rounded-full text-xs font-magic uppercase tracking-wider">Round 7 • Final Test</span>
+                    <span class="text-xs font-bold text-[#1a472a]">Reward: +100 House Points</span>
+                </div>
+                <h2 class="font-magic text-2xl sm:text-3xl font-bold text-[#740001] mb-2">Potions Master's Final Test</h2>
+                <p class="text-sm text-[#4a3525] mb-4">Complete each sentence using the exact phrase from the word bank:</p>
+
+                <div class="flex flex-wrap items-center gap-2 mb-6 bg-[#161224] p-3.5 rounded-xl border border-[#d4af37]">
+                    <span class="text-xs font-magic text-[#d4af37] mr-1">Word Bank:</span>
+                    <span class="px-3 py-1 bg-[#221c35] border border-[#d4af37]/50 rounded-lg text-sm text-[#f3e5ab]">on purpose</span>
+                    <span class="px-3 py-1 bg-[#221c35] border border-[#d4af37]/50 rounded-lg text-sm text-[#f3e5ab]">role models</span>
+                    <span class="px-3 py-1 bg-[#221c35] border border-[#d4af37]/50 rounded-lg text-sm text-[#f3e5ab]">build up</span>
+                    <span class="px-3 py-1 bg-[#221c35] border border-[#d4af37]/50 rounded-lg text-sm text-[#f3e5ab]">punish</span>
+                    <span class="px-3 py-1 bg-[#221c35] border border-[#d4af37]/50 rounded-lg text-sm text-[#f3e5ab]">verbal attacks</span>
+                </div>
+
+                <div id="gaps-container" class="space-y-3 mb-6"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="checkFinalTest()" class="gold-btn px-6 py-2.5 rounded-xl font-magic font-bold text-sm shadow">Check Final Test</button>
+                    <span id="gaps-feedback" class="text-sm font-bold"></span>
+                </div>
+
+                <!-- Victory Banner (Shown on Completion) -->
+                <div id="victory-banner" class="hidden mt-8 p-6 rounded-2xl bg-gradient-to-br from-[#1a472a] via-[#12331e] to-[#0b0c15] border-2 border-[#d4af37] text-center text-[#f3e5ab] shadow-2xl">
+                    <div class="text-5xl mb-2">🏆🎓✨</div>
+                    <h3 class="font-magic text-2xl sm:text-3xl font-bold text-[#d4af37] mb-2">House Cup Champion!</h3>
+                    <p class="text-sm sm:text-base max-w-xl mx-auto mb-3">
+                        Congratulations! You have mastered the Hogwarts B1 Study Scroll on Understanding Aggression & Dealing with Stress.
+                    </p>
+                    <div class="font-magic text-lg text-[#f3e5ab]">
+                        Final House Points: <span id="victory-points" class="text-[#d4af37] font-bold">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-start">
+                <button onclick="goToRound(6)" class="px-5 py-2.5 rounded-xl border border-[#d4af37]/50 text-[#f3e5ab] hover:bg-[#161224] font-magic text-sm transition">← Previous</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Animated Wizard & Cat Companions (Bottom-Right Corner) -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end select-none">
+        <div id="mascot-bubble" class="hidden mb-2 max-w-[230px] bg-[#f4ebd0] border-2 border-[#d4af37] text-[#2b1d12] px-3.5 py-2 rounded-2xl rounded-br-sm shadow-xl text-xs font-semibold leading-snug">
+            <span id="mascot-text">Welcome to Hogwarts! ✨</span>
+        </div>
+
+        <button onclick="petMascots()" class="mascot-float focus:outline-none cursor-pointer bg-transparent border-0 p-0" aria-label="Wizard and Cat companions">
+            <svg width="118" height="92" viewBox="0 0 118 92" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]">
+                <ellipse cx="58" cy="84" rx="44" ry="7" fill="#d4af37" opacity="0.22"/>
+                <!-- Young Wizard -->
+                <path d="M22 82 L28 50 L50 50 L56 82 Z" fill="#1f2937" stroke="#d4af37" stroke-width="1.5"/>
+                <rect x="30" y="48" width="18" height="6" rx="2" fill="#740001"/>
+                <rect x="33" y="54" width="5" height="12" rx="1" fill="#d4af37"/>
+                <g class="wand-arm">
+                    <path d="M48 54 L60 44" stroke="#1f2937" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="60" y1="44" x2="72" y2="26" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="72" cy="25" r="4" fill="#fde047"/>
+                    <circle cx="72" cy="25" r="7" fill="#facc15" opacity="0.4"/>
+                </g>
+                <circle cx="39" cy="34" r="14" fill="#fbd3b6" stroke="#5c3a21" stroke-width="1"/>
+                <path d="M25 32 C25 18, 53 18, 53 32 C49 26, 44 25, 39 27 C33 25, 28 27, 25 32 Z" fill="#2c1e16"/>
+                <path d="M39 25 L37 28 L40 28 L38 31" stroke="#d97706" stroke-width="1.2" fill="none"/>
+                <circle cx="34" cy="35" r="4.2" fill="none" stroke="#111827" stroke-width="1.4"/>
+                <circle cx="44" cy="35" r="4.2" fill="none" stroke="#111827" stroke-width="1.4"/>
+                <line x1="38.2" y1="35" x2="39.8" y2="35" stroke="#111827" stroke-width="1.4"/>
+                <circle class="blink-eye" cx="34" cy="35" r="1.4" fill="#111827"/>
+                <circle class="blink-eye" cx="44" cy="35" r="1.4" fill="#111827"/>
+                <path d="M36 42 Q39 45 42 42" stroke="#5c3a21" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+
+                <!-- Black Cat in Tiny Witch Hat -->
+                <g class="cat-tail">
+                    <path d="M96 76 Q112 72 108 58" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="86" cy="72" rx="13" ry="11" fill="#111827" stroke="#d4af37" stroke-width="0.8"/>
+                <circle cx="84" cy="56" r="10.5" fill="#111827"/>
+                <polygon points="75,51 77,42 82,48" fill="#111827"/>
+                <polygon points="93,51 91,42 86,48" fill="#111827"/>
+                <polygon points="74,47 84,26 94,47" fill="#1a472a" stroke="#d4af37" stroke-width="1.2"/>
+                <ellipse cx="84" cy="47" rx="12" ry="3" fill="#1a472a" stroke="#d4af37" stroke-width="1.2"/>
+                <circle class="blink-eye" cx="80" cy="55.5" r="2.2" fill="#facc15"/>
+                <circle class="blink-eye" cx="88" cy="55.5" r="2.2" fill="#facc15"/>
+                <circle cx="80" cy="55.5" r="1" fill="#111827"/>
+                <circle cx="88" cy="55.5" r="1" fill="#111827"/>
+                <polygon points="83,59 85,59 84,60.5" fill="#f472b6"/>
+                <line x1="72" y1="58" x2="78" y2="59" stroke="#e5e7eb" stroke-width="0.8"/>
+                <line x1="72" y1="61" x2="78" y2="60.5" stroke="#e5e7eb" stroke-width="0.8"/>
+                <line x1="90" y1="59" x2="96" y2="58" stroke="#e5e7eb" stroke-width="0.8"/>
+                <line x1="90" y1="60.5" x2="96" y2="61" stroke="#e5e7eb" stroke-width="0.8"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA
+        // ==========================================
+        const roundsConfig = [
+            { id: 0, label: "0. Welcome" },
+            { id: 1, label: "1. Vocabulary" },
+            { id: 2, label: "2. Predictions" },
+            { id: 3, label: "3. Sorting Hat" },
+            { id: 4, label: "4. DADA (T/F)" },
+            { id: 5, label: "5. Word Hunt" },
+            { id: 6, label: "6. Reflection" },
+            { id: 7, label: "7. Final Test" }
+        ];
+
+        const vocabFlashcards = [
+            { word: "harm", pos: "noun / verb", def: "Physical or emotional injury or damage; to hurt someone.", ex: "The harm, whether physical or verbal, is done on purpose." },
+            { word: "on purpose", pos: "adverbial phrase", def: "Intentionally; not by accident.", ex: "She didn't drop the cup on purpose." },
+            { word: "instinct", pos: "noun", def: "A natural, inborn way of behaving.", ex: "Some theories say aggression is a natural instinct." },
+            { word: "displacement", pos: "noun", def: "Directing anger outward at another person or target.", ex: "Directing this instinct at others is called displacement." },
+            { word: "catharsis", pos: "noun", def: "Releasing strong emotions in a safe, acceptable way.", ex: "Playing sports can be a healthy form of catharsis." },
+            { word: "build up", pos: "phrasal verb", def: "To gradually increase inside over time.", ex: "Anger can build up inside a person." },
+            { word: "provoke", pos: "verb", def: "To annoy someone and make them angry.", ex: "It happens as a reaction to being provoked." },
+            { word: "role model", pos: "noun", def: "Someone whose behavior others admire and copy.", ex: "Parents and teachers should be good role models." },
+            { word: "reward", pos: "noun / verb", def: "Something given in return for an action or behavior.", ex: "Behavior is copied more if it is rewarded." },
+            { word: "punish", pos: "verb", def: "To give a negative consequence for wrong behavior.", ex: "You shouldn't punish a dog violently." },
+            { word: "fictional", pos: "adjective", def: "Not real; created for stories, movies, or TV.", ex: "Fictional characters still affect children." },
+            { word: "link", pos: "noun", def: "A connection between two things.", ex: "Research shows a link between violence and aggression." }
+        ];
+
+        const collocations = [
+            { phrase: "cause pain / damage", meaning: "to hurt someone or break something" },
+            { phrase: "verbal attacks", meaning: "shouting or saying mean words" },
+            { phrase: "be born with (an instinct)", meaning: "to have a trait naturally from birth" },
+            { phrase: "let it out", meaning: "to release trapped emotions safely" },
+            { phrase: "direct reaction to", meaning: "an immediate response to something" },
+            { phrase: "have an effect on", meaning: "to influence someone or something" },
+            { phrase: "copy behavior", meaning: "to imitate actions seen in others" }
+        ];
+
+        const matchingData = [
+            { id: 1, label: "Paragraph 1: \"Aggressive behavior is any action meant to hurt someone...\"", correct: "C" },
+            { id: 2, label: "Paragraph 2: \"Scientists have tried to understand what causes aggression...\"", correct: "D" },
+            { id: 3, label: "Paragraph 3: \"Many theories say that aggression is a natural human instinct...\"", correct: "E" },
+            { id: 4, label: "Paragraph 4: \"Among scientists who believe aggression is an instinct...\"", correct: "B" },
+            { id: 5, label: "Paragraph 5: \"On the other hand, social learning theories say that aggression...\"", correct: "A" }
+        ];
+
+        const headingOptions = [
+            { val: "", text: "— Select heading —" },
+            { val: "A", text: "A. Learning from others and media" },
+            { val: "B", text: "B. Two views on instinct" },
+            { val: "C", text: "C. What is aggression?" },
+            { val: "D", text: "D. Scientists' main question" },
+            { val: "E", text: "E. Natural instincts and animals" }
+        ];
+
+        const tfData = [
+            { id: 0, text: "1. Shouting at someone to make them feel bad is a type of aggression.", answer: true },
+            { id: 1, text: "2. All scientists agree that aggression is a natural instinct.", answer: false },
+            { id: 2, text: "3. Catharsis means directing your anger at a specific person.", answer: false },
+            { id: 3, text: "4. Ethologists study how humans behave in big cities.", answer: false },
+            { id: 4, text: "5. Fictional characters in movies have a stronger effect on children than real-life people.", answer: false },
+            { id: 5, text: "6. Children are more likely to copy violent behavior if they see someone being rewarded for it.", answer: true }
+        ];
+
+        const vicData = [
+            { id: 0, def: "1. Not by accident (Paragraph 1)", answer: "on purpose" },
+            { id: 1, def: "2. To release feelings or energy (Paragraph 3)", answer: "let it out" },
+            { id: 2, def: "3. To make someone annoyed or angry (Paragraph 4)", answer: "provoke", alt: ["provoked"] },
+            { id: 3, def: "4. Not real, made up for a story or movie (Paragraph 5)", answer: "fictional" },
+            { id: 4, def: "5. A connection between two things (Paragraph 5)", answer: "link" }
+        ];
+
+        const gapsData = [
+            { id: 0, before: "1. If you don't talk about your problems, anger can", after: "inside you.", answer: "build up" },
+            { id: 1, before: "2. Parents and teachers should be good", after: "for young children.", answer: "role models" },
+            { id: 2, before: "3. She didn't drop the cup", after: "; it was an accident.", answer: "on purpose" },
+            { id: 3, before: "4. Online bullying often takes the form of", after: "in the comments section.", answer: "verbal attacks" },
+            { id: 4, before: "5. If a dog destroys the sofa, you shouldn't", after: "it violently; you need to train it.", answer: "punish" }
+        ];
+
+        const gapOptions = ["on purpose", "role models", "build up", "punish", "verbal attacks"];
+
+        const defaultState = () => ({
+            currentRound: 0,
+            unlockedRounds: [0],
+            completedRounds: [],
+            lives: 3,
+            housePoints: 0,
+            predictions: ["", "", "", "", ""],
+            matching: { 1: "", 2: "", 3: "", 4: "", 5: "" },
+            tfAnswers: {},
+            vic: ["", "", "", "", ""],
+            ctFor: "",
+            ctAgainst: "",
+            ctConclusion: "",
+            essay: "",
+            gaps: ["", "", "", "", ""]
+        });
+
+        let state = defaultState();
+
+        // ==========================================
+        // STORAGE
+        // ==========================================
+        function saveState() {
+            try { localStorage.setItem('hogwartsB1ScrollV2', JSON.stringify(state)); } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('hogwartsB1ScrollV2');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...defaultState(), ...parsed };
+                    if (!Array.isArray(state.unlockedRounds) || state.unlockedRounds.length === 0) state.unlockedRounds = [0];
+                    if (typeof state.lives !== 'number') state.lives = 3;
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // SPARKLES & CONFETTI
+        // ==========================================
+        function createSparkles() {
+            const bg = document.getElementById('magic-bg');
+            for (let i = 0; i < 32; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                const size = Math.random() * 4.5 + 2;
+                s.style.width = `${size}px`;
+                s.style.height = `${size}px`;
+                s.style.left = `${Math.random() * 100}%`;
+                s.style.animationDuration = `${Math.random() * 9 + 7}s`;
+                s.style.animationDelay = `${Math.random() * 10}s`;
+                bg.appendChild(s);
+            }
+        }
+
+        let confettiPieces = [];
+        let confettiAnim = null;
+
+        function launchConfetti(count = 110) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#d4af37', '#f3e5ab', '#740001', '#dc2626', '#1a472a', '#22c55e'];
+
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 160,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4.5,
+                    vy: Math.random() * 4 + 3,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 11
+                });
+            }
+            if (!confettiAnim) animateConfetti();
+        }
+
+        function animateConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiPieces.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vrot;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+                if (p.y > canvas.height + 30) confettiPieces.splice(idx, 1);
+            });
+
+            if (confettiPieces.length > 0) {
+                confettiAnim = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnim = null;
+            }
+        }
+
+        // ==========================================
+        // MASCOTS & TOASTS
+        // ==========================================
+        let bubbleTimer = null;
+        const mascotTips = [
+            "You've got this! Believe in your magic! ✨",
+            "Purr-fect focus! Open the Ancient Scroll anytime. 🐱",
+            "Take a deep breath—calm minds cast better spells!",
+            "Watch your 3 hearts during graded quizzes! ❤️",
+            "Every word you learn earns glory for your House! 🏆"
+        ];
+
+        function showMascotMessage(msg) {
+            const bubble = document.getElementById('mascot-bubble');
+            document.getElementById('mascot-text').textContent = msg;
+            bubble.classList.remove('hidden', 'bubble-active');
+            void bubble.offsetWidth;
+            bubble.classList.add('bubble-active');
+            clearTimeout(bubbleTimer);
+            bubbleTimer = setTimeout(() => bubble.classList.add('hidden'), 3800);
+        }
+
+        function petMascots() {
+            showMascotMessage(mascotTips[Math.floor(Math.random() * mascotTips.length)]);
+        }
+
+        function showToast(msg, icon = "✨") {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3000);
+        }
+
+        // ==========================================
+        // LIVES SYSTEM
+        // ==========================================
+        function updateLivesUI() {
+            document.querySelectorAll('.life-heart').forEach((el, i) => {
+                el.classList.toggle('heart-lost', i >= state.lives);
+            });
+        }
+
+        function loseLife(msg) {
+            if (state.lives > 0) {
+                state.lives--;
+                saveState();
+                updateLivesUI();
+
+                const box = document.getElementById('lives-container');
+                box.classList.remove('heart-shake');
+                void box.offsetWidth;
+                box.classList.add('heart-shake');
+
+                showMascotMessage("Oh no, -1 life! Check the Ancient Scroll for help. 🐱");
+                showToast(msg, "💔");
+
+                if (state.lives === 0) {
+                    setTimeout(() => {
+                        const m = document.getElementById('out-of-lives-modal');
+                        m.classList.remove('hidden');
+                        m.classList.add('flex');
+                    }, 450);
+                }
+            }
+        }
+
+        function refillLivesAndRetry() {
+            state.lives = 3;
+            saveState();
+            updateLivesUI();
+            const m = document.getElementById('out-of-lives-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            showMascotMessage("All 3 lives restored! Give it another try! ✨");
+            showToast("3 Lives restored!", "❤️");
+        }
+
+        // ==========================================
+        // NAVIGATION & SCORING
+        // ==========================================
+        function addPoints(roundId, pts) {
+            if (!state.completedRounds.includes(roundId)) {
+                state.completedRounds.push(roundId);
+                state.housePoints += pts;
+                document.getElementById('total-score').textContent = state.housePoints;
+                saveState();
+                return true;
+            }
+            return false;
+        }
+
+        function unlockRound(id) {
+            if (id <= 7 && !state.unlockedRounds.includes(id)) {
+                state.unlockedRounds.push(id);
+                saveState();
+                renderTabs();
+            }
+        }
+
+        function completeRound(roundId, pts) {
+            const earned = addPoints(roundId, pts);
+            const nextId = roundId + 1;
+            if (nextId <= 7) unlockRound(nextId);
+            launchConfetti(95);
+            if (earned) showToast(`+${pts} House Points! Round ${nextId} unlocked!`, "🏆");
+            showMascotMessage(`Splendid work! Round ${nextId} is open! ✨`);
+            if (nextId <= 7) goToRound(nextId);
+        }
+
+        function renderTabs() {
+            const nav = document.getElementById('round-tabs');
+            nav.innerHTML = roundsConfig.map(r => {
+                const unlocked = state.unlockedRounds.includes(r.id);
+                return `<button onclick="attemptGoToRound(${r.id})" id="tab-${r.id}"
+                    class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-magic font-bold transition border ${unlocked ? '' : 'tab-locked'}">
+                    ${unlocked ? '' : '🔒 '}${r.label}
+                </button>`;
+            }).join('');
+            highlightActiveTab();
+        }
+
+        function highlightActiveTab() {
+            roundsConfig.forEach(r => {
+                const tab = document.getElementById(`tab-${r.id}`);
+                if (!tab) return;
+                const unlocked = state.unlockedRounds.includes(r.id);
+                if (r.id === state.currentRound) {
+                    tab.className = "whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-magic font-bold transition border bg-[#d4af37] text-[#1c1208] border-[#f3e5ab] shadow";
+                } else if (unlocked) {
+                    tab.className = "whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-magic font-semibold transition border bg-[#161224] text-[#f3e5ab] border-[#d4af37]/30 hover:border-[#d4af37]";
+                } else {
+                    tab.className = "whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-magic font-semibold transition border bg-[#100c1a] text-[#f3e5ab]/50 border-[#d4af37]/15 tab-locked";
+                }
+            });
+        }
+
+        function attemptGoToRound(id) {
+            if (!state.unlockedRounds.includes(id)) {
+                showToast(`Complete Round ${id - 1} first to unlock this!`, "🔒");
+                showMascotMessage(`Finish Round ${id - 1} to unlock this chamber! 🔒`);
+                return;
+            }
+            goToRound(id);
+        }
+
+        function goToRound(id) {
+            state.currentRound = id;
+            saveState();
+            document.querySelectorAll('.round-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`round-${id}`).classList.remove('hidden');
+            highlightActiveTab();
+            document.getElementById('progress-label').textContent = `Round ${id} of 7`;
+            document.getElementById('overall-progress-bar').style.width = `${Math.round(((id + 1) / 8) * 100)}%`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // RENDERERS
+        // ==========================================
+        function renderFlashcards() {
+            document.getElementById('flashcards-grid').innerHTML = vocabFlashcards.map(v => `
+                <div onclick="this.classList.toggle('flipped')" class="perspective-1000 h-32 cursor-pointer group">
+                    <div class="card-inner relative w-full h-full transform-style-3d">
+                        <div class="backface-hidden absolute inset-0 bg-[#efe4c4] group-hover:bg-[#f7eed6] border-2 border-[#c9a959] rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="font-magic font-bold text-[#740001] text-lg">${v.word}</span>
+                            <span class="text-xs text-[#6b5324] italic mt-1">${v.pos} • tap to flip</span>
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-[#740001] to-[#3a0001] border-2 border-[#d4af37] text-[#f3e5ab] rounded-xl p-3 flex flex-col items-center justify-center text-center shadow-md">
+                            <span class="text-xs font-semibold leading-snug">${v.def}</span>
+                            <span class="text-[11px] text-[#d4af37] italic mt-1.5">"${v.ex}"</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('collocations-grid').innerHTML = collocations.map(c => `
+                <div class="bg-[#efe4c4] border border-[#1a472a]/50 rounded-xl p-3">
+                    <div class="font-magic font-bold text-[#1a472a] text-sm">${c.phrase}</div>
+                    <div class="text-xs text-[#4a3525] mt-0.5">${c.meaning}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderMatching() {
+            document.getElementById('matching-container').innerHTML = matchingData.map(m => `
+                <div id="match-row-${m.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#c9a959] bg-[#efe4c4]">
+                    <div class="text-sm font-medium">${m.label}</div>
+                    <select id="match-select-${m.id}" onchange="state.matching[${m.id}] = this.value; saveState();" class="ink-input sm:w-64 shrink-0 px-3 py-2 rounded-lg text-sm font-semibold">
+                        ${headingOptions.map(o => `<option value="${o.val}" ${state.matching[m.id] === o.val ? 'selected' : ''}>${o.text}</option>`).join('')}
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function checkMatching() {
+            let correct = 0;
+            matchingData.forEach(m => {
+                const val = document.getElementById(`match-select-${m.id}`).value;
+                const row = document.getElementById(`match-row-${m.id}`);
+                if (val === m.correct) {
+                    correct++;
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border-2 border-[#1a472a] bg-[#d8ede0]";
+                } else {
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border-2 border-[#740001] bg-[#f4d8d8]";
+                }
+            });
+            const fb = document.getElementById('matching-feedback');
+            if (correct === 5) {
+                const earned = addPoints(3, 50);
+                unlockRound(4);
+                launchConfetti(110);
+                fb.textContent = "5 / 5 Correct! +50 House Points — Round 4 Unlocked!";
+                fb.className = "text-sm font-bold text-[#1a472a]";
+                if (earned) showToast("Perfect Sorting! +50 House Points!", "🧙‍♂️");
+                showMascotMessage("Purr-fect Sorting! Round 4 is unlocked! 🧙‍♂️");
+            } else {
+                fb.textContent = `${correct} / 5 correct. Fix the red ones and try again!`;
+                fb.className = "text-sm font-bold text-[#740001]";
+                loseLife("Incorrect match! -1 Life.");
+            }
+        }
+
+        function renderTF() {
+            document.getElementById('tf-container').innerHTML = tfData.map(q => `
+                <div id="tf-row-${q.id}" class="p-4 rounded-xl border border-[#c9a959] bg-[#efe4c4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-sm font-medium">${q.text}</div>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="setTF(${q.id}, true)" class="px-4 py-1.5 rounded-lg text-xs font-magic font-bold border transition ${state.tfAnswers[q.id] === true ? 'bg-[#1a472a] text-white border-[#1a472a]' : 'bg-white text-[#2b1d12] border-[#b59449]'}">True</button>
+                        <button onclick="setTF(${q.id}, false)" class="px-4 py-1.5 rounded-lg text-xs font-magic font-bold border transition ${state.tfAnswers[q.id] === false ? 'bg-[#740001] text-white border-[#740001]' : 'bg-white text-[#2b1d12] border-[#b59449]'}">False</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setTF(id, val) {
+            state.tfAnswers[id] = val;
+            saveState();
+            renderTF();
+        }
+
+        function checkTF() {
+            let correct = 0;
+            tfData.forEach(q => {
+                const row = document.getElementById(`tf-row-${q.id}`);
+                if (state.tfAnswers[q.id] === q.answer) {
+                    correct++;
+                    row.className = "p-4 rounded-xl border-2 border-[#1a472a] bg-[#d8ede0] flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                } else {
+                    row.className = "p-4 rounded-xl border-2 border-[#740001] bg-[#f4d8d8] flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                }
+            });
+            const fb = document.getElementById('tf-feedback');
+            if (correct === 6) {
+                const earned = addPoints(4, 60);
+                unlockRound(5);
+                launchConfetti(110);
+                fb.textContent = "6 / 6 Correct! +60 House Points — Round 5 Unlocked!";
+                fb.className = "text-sm font-bold text-[#1a472a]";
+                if (earned) showToast("Outstanding Defense! +60 House Points!", "🛡️");
+                showMascotMessage("Brilliant Defense! Round 5 is unlocked! 🛡️");
+            } else {
+                fb.textContent = `${correct} / 6 correct. Check the highlighted statements!`;
+                fb.className = "text-sm font-bold text-[#740001]";
+                loseLife("Some True/False answers are wrong! -1 Life.");
+            }
+        }
+
+        function renderVIC() {
+            document.getElementById('vic-container').innerHTML = vicData.map(v => `
+                <div id="vic-row-${v.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#c9a959] bg-[#efe4c4]">
+                    <div class="text-sm font-medium">${v.def}</div>
+                    <input type="text" id="vic-input-${v.id}" value="${state.vic[v.id] || ''}" oninput="state.vic[${v.id}] = this.value; saveState();" placeholder="Type phrase..." class="ink-input sm:w-52 px-3 py-2 rounded-lg text-sm font-semibold">
+                </div>
+            `).join('');
+        }
+
+        function checkVIC() {
+            let correct = 0;
+            vicData.forEach(v => {
+                const val = document.getElementById(`vic-input-${v.id}`).value.trim().toLowerCase();
+                const row = document.getElementById(`vic-row-${v.id}`);
+                const ok = val === v.answer || (v.alt && v.alt.includes(val));
+                if (ok) {
+                    correct++;
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border-2 border-[#1a472a] bg-[#d8ede0]";
+                } else {
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border-2 border-[#740001] bg-[#f4d8d8]";
+                }
+            });
+            const fb = document.getElementById('vic-feedback');
+            if (correct === 5) {
+                const earned = addPoints(5, 50);
+                unlockRound(6);
+                launchConfetti(110);
+                fb.textContent = "5 / 5 Correct! +50 House Points — Round 6 Unlocked!";
+                fb.className = "text-sm font-bold text-[#1a472a]";
+                if (earned) showToast("Enchanted Word Hunt mastered! +50 Points!", "🪄");
+                showMascotMessage("Amazing word hunt! Round 6 unlocked! 🪄");
+            } else {
+                fb.textContent = `${correct} / 5 correct. Check the Ancient Scroll!`;
+                fb.className = "text-sm font-bold text-[#740001]";
+                loseLife("Some words don't match! -1 Life.");
+            }
+        }
+
+        function renderGaps() {
+            document.getElementById('gaps-container').innerHTML = gapsData.map(g => `
+                <div id="gap-row-${g.id}" class="p-4 rounded-xl border border-[#c9a959] bg-[#efe4c4] text-sm sm:text-base leading-relaxed">
+                    <span>${g.before}</span>
+                    <select id="gap-select-${g.id}" onchange="state.gaps[${g.id}] = this.value; saveState();" class="ink-input mx-1 px-2.5 py-1 rounded-lg font-bold text-[#740001] text-sm">
+                        <option value="">[choose]</option>
+                        ${gapOptions.map(o => `<option value="${o}" ${state.gaps[g.id] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                    </select>
+                    <span>${g.after}</span>
+                </div>
+            `).join('');
+        }
+
+        function checkFinalTest() {
+            let correct = 0;
+            gapsData.forEach(g => {
+                const val = document.getElementById(`gap-select-${g.id}`).value;
+                const row = document.getElementById(`gap-row-${g.id}`);
+                if (val === g.answer) {
+                    correct++;
+                    row.className = "p-4 rounded-xl border-2 border-[#1a472a] bg-[#d8ede0] text-sm sm:text-base leading-relaxed";
+                } else {
+                    row.className = "p-4 rounded-xl border-2 border-[#740001] bg-[#f4d8d8] text-sm sm:text-base leading-relaxed";
+                }
+            });
+            const fb = document.getElementById('gaps-feedback');
+            if (correct === 5) {
+                addPoints(7, 100);
+                launchConfetti(220);
+                fb.textContent = "5 / 5 Correct! +100 House Points — You Win!";
+                fb.className = "text-sm font-bold text-[#1a472a]";
+                document.getElementById('victory-points').textContent = state.housePoints;
+                document.getElementById('victory-banner').classList.remove('hidden');
+                showMascotMessage("HOUSE CUP CHAMPION! You completed every trial! 🏆✨");
+                showToast("Grand Victory! +100 House Points!", "🏆");
+            } else {
+                fb.textContent = `${correct} / 5 correct. Check your potion ingredients!`;
+                fb.className = "text-sm font-bold text-[#740001]";
+                loseLife("Wrong potion ingredient! -1 Life.");
+            }
+        }
+
+        // ==========================================
+        // INPUTS, MODALS & RESET
+        // ==========================================
+        function saveInputState() {
+            for (let i = 0; i < 5; i++) {
+                const el = document.getElementById(`pred-${i}`);
+                if (el) state.predictions[i] = el.value;
+            }
+            const cf = document.getElementById('ct-for');
+            const ca = document.getElementById('ct-against');
+            const cc = document.getElementById('ct-conclusion');
+            const es = document.getElementById('essay-input');
+            if (cf) state.ctFor = cf.value;
+            if (ca) state.ctAgainst = ca.value;
+            if (cc) state.ctConclusion = cc.value;
+            if (es) state.essay = es.value;
+            saveState();
+        }
+
+        function restoreInputs() {
+            for (let i = 0; i < 5; i++) {
+                const el = document.getElementById(`pred-${i}`);
+                if (el) el.value = state.predictions[i] || "";
+            }
+            document.getElementById('ct-for').value = state.ctFor || "";
+            document.getElementById('ct-against').value = state.ctAgainst || "";
+            document.getElementById('ct-conclusion').value = state.ctConclusion || "";
+            document.getElementById('essay-input').value = state.essay || "";
+            updateWordCount();
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('essay-input').value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            document.getElementById('essay-word-count').textContent = count;
+            const badge = document.getElementById('word-count-badge');
+            if (count >= 60 && count <= 80) {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#d8ede0] text-[#1a472a] border border-[#1a472a]";
+            } else {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#d9c7a3] text-[#2b1d12] border border-[#b59449]";
+            }
+        }
+
+        function openScrollModal() {
+            const m = document.getElementById('scroll-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeScrollModal() {
+            const m = document.getElementById('scroll-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function showResetModal() {
+            const m = document.getElementById('reset-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function hideResetModal() {
+            const m = document.getElementById('reset-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function resetAllProgress() {
+            localStorage.removeItem('hogwartsB1ScrollV2');
+            state = defaultState();
+            hideResetModal();
+            document.getElementById('total-score').textContent = "0";
+            document.getElementById('victory-banner').classList.add('hidden');
+            document.getElementById('matching-feedback').textContent = "";
+            document.getElementById('tf-feedback').textContent = "";
+            document.getElementById('vic-feedback').textContent = "";
+            document.getElementById('gaps-feedback').textContent = "";
+            renderTabs();
+            renderFlashcards();
+            renderMatching();
+            renderTF();
+            renderVIC();
+            renderGaps();
+            restoreInputs();
+            updateLivesUI();
+            goToRound(0);
+            showToast("Progress reset successfully.", "🧹");
+        }
+
+        window.onload = function () {
+            createSparkles();
+            loadState();
+            document.getElementById('total-score').textContent = state.housePoints;
+            renderTabs();
+            renderFlashcards();
+            renderMatching();
+            renderTF();
+            renderVIC();
+            renderGaps();
+            restoreInputs();
+            updateLivesUI();
+            if (state.completedRounds.includes(7)) {
+                document.getElementById('victory-points').textContent = state.housePoints;
+                document.getElementById('victory-banner').classList.remove('hidden');
+            }
+            goToRound(state.unlockedRounds.includes(state.currentRound) ? state.currentRound : 0);
+        };
+    </script>
+</body>
+</html>
